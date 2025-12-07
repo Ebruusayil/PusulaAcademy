@@ -31,6 +31,7 @@ Feature: Vizit Listesi Yönetimi
 
   Scenario: Tüm filtrelerin uygulanması ve ardından temizlenmesi ile kayıt sayısının değişmesi gerekir
     When kullanıcı Vizit Listesi menüsüne tıklar
+    When arama alani temizlenir ve enter tusuna basilir
     And kullanıcı Detaylı Arama butonuna tıklar
     And kullanıcı Şube alanından "Çankaya" şubesini seçer
     And kullanıcı Departman olarak "KBB" seçer

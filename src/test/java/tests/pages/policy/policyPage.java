@@ -110,7 +110,7 @@ public class policyPage extends BasePage {
                 throw new AssertionError("Paket bulunamadı: " + packageName);
             }
 
-            System.out.println("✔ Paket başarıyla eklendi: " + packageName);
+            System.out.println("Paket başarıyla eklendi: " + packageName);
         }
     public void searchAndVerify(String keyword) {
 

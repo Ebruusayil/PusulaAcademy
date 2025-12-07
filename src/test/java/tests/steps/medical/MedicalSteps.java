@@ -506,4 +506,123 @@ public class MedicalSteps {
         medicalPage.verifyServiceItemCancelled();
     }
 
+    @When("Tanımlar menüsüne tıklanır")
+    public void tanimlar_menusune_tiklanir() {
+        medicalPage.clickDefinitionsMenu();
+    }
+
+    @Then("Ozel Ilaclar sayfasi yuklenmis olmalidir")
+    public void ozel_ilaclar_sayfasi_yuklenmis_olmali() {
+        medicalPage.verifyCustomDrugsPageLoaded();
+    }
+    @When("Arama alanina {string} yazilip Entera basilir")
+    public void arama_alanina_yazilir(String text) {
+        medicalPage.searchDrugByName(text);
+    }
+
+    @Then("Liste yalnizca {string} iceren kayitlari gostermelidir")
+    public void liste_kontrol_edilir(String text) {
+        Assert.assertTrue(
+                "Filtrelenen kayitlar beklenen sonucu icermiyor!",
+                medicalPage.verifyDrugNameFiltered(text)
+                );
+    }
+
+    @When("Yeni Ekle butonuna tiklanir")
+    public void yeni_ekle_tiklanir() {
+
+        medicalPage.clickYeniEkle();
+    }
+
+    @When("Ad alanina {string} yazilir")
+    public void ad_alanina_yazilir(String text) {
+        medicalPage.fillAd(text);
+    }
+    @When("Ad alani düzenlenir {string} yazilir")
+    public void ad_alaninı_düzenlenir(String text) {
+        medicalPage.editAd(text);
+    }
+
+    @When("Barkod alanina {string} yazilir")
+    public void barkod_alanina_yazilir(String barkod) {
+        medicalPage.fillBarkod(barkod);
+    }
+
+    @When("Recete Turu olarak {string} secilir")
+    public void recete_turu_secilir(String tur) {
+        medicalPage.selectReceteTuru(tur);
+    }
+
+
+    @Then("Ozel ilac basariyla kaydedilmelidir")
+    public void kayit_dogrulanir() {
+        Assert.assertTrue(
+                medicalPage.isDrugCreated("Otomasyon Deneme")
+        );
+    }
+
+    @Then("Ad alani icin {string} uyarisi gorulmelidir")
+    public void ad_validation(String text) {
+        Assert.assertTrue(medicalPage.isValidationMessageVisible(text));
+    }
+
+    @Then("Barkod alani icin {string} uyarisi gorulmelidir")
+    public void barkod_validation(String text) {
+        Assert.assertTrue(medicalPage.isValidationMessageVisible(text));
+    }
+
+    @Then("Recete Turu alani icin {string} uyarisi gorulmelidir")
+    public void recete_validation(String text) {
+        Assert.assertTrue(medicalPage.isValidationMessageVisible(text));
+    }
+
+
+
+    @Then("{string} icin uc nokta menusune tiklanir")
+    public void click_three_dots(String drugName) {
+        try {
+            Thread.sleep(2000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+        medicalPage.clickThreeDotsForDrug(drugName);
+    }
+
+    @Then("Duzenle secenegi secilir")
+    public void click_edit() {
+        medicalPage.clickEditOption();
+    }
+    @When("Düzenle menüsünden Pasif Et seçilir")
+    public void pasif_et_secili() {
+        medicalPage.clickPasifEtOption();
+    }
+
+    @When("Düzenle menüsünden Aktif Et seçilir")
+    public void aktif_et_secili() {
+        medicalPage.clickAktifEtOption();
+    }
+
+    @And("Aksiyon onaylanir")
+    public void aksiyon_onaylanir() {
+        medicalPage.confirmAction();
+        try {
+            Thread.sleep(2000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+    @Then("Kaydin durumu {string} olmalidir")
+    public void kaydin_durumu_olmalidir(String expectedStatus) {
+        Assert.assertTrue(medicalPage.verifyStatus(expectedStatus));
+    }
+    @When("Özel İlaç Detayli filtre acilir temizlenir ve uygulanir")
+    public void clear_and_apply_detailed_filter() {
+        medicalPage.clearAndApplyDetailedFilterForDrugs();
+    }
+    @When("Muayene Zorunlu Alanlar menusune tiklanir")
+    public void open_examination_required_fields_page() {
+        medicalPage.openExaminationRequiredFieldsPage();
+    }
+
+
 }

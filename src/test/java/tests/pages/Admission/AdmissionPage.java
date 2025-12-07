@@ -44,13 +44,13 @@ public class AdmissionPage extends BasePage {
 
     private By applyFilterButton =
             By.xpath("//button[contains(.,'Uygula') or contains(.,'Apply') or contains(@class,'btn-primary')]");
-    private By clearFilterButton      = By.xpath("//button[contains(.,'Temizle')]");
+    private By clearFilterButton      = By.xpath("//button[normalize-space()='Temizle']");
 
     private By resultRows =
             By.xpath("//table//tbody/tr");
 
     private By noResultText =
-            By.xpath("//*[contains(.,'Kayıt bulunamadı') or contains(.,'Sonuç bulunamadı') or contains(.,'No data')]");
+            By.xpath("//*[contains(.,'Kayıt bulunamadı') or contains(.,'Sonuç bulunamadı') or contains(.,'Gösterilecek kayıt yok')]");
     private By newPatientButton = By.xpath("//button[@data-testid='patient-add-new']");
     private By patientRegistrationTitle =
             By.xpath("//span[contains(text(),'Kayıt')]");
@@ -109,6 +109,9 @@ public class AdmissionPage extends BasePage {
 
     public void searchPatientByTc(String tc) {
         openDetailedSearchPanel();
+        clearFiltersInDetailedSearch();
+        waitFor(700);
+
         setTcInDetailedSearch(tc);
         applyDetailedSearch();
         wait.until(ExpectedConditions.or(
@@ -119,6 +122,9 @@ public class AdmissionPage extends BasePage {
 
     public void searchPatientByName(String name) {
         openDetailedSearchPanel();
+        clearFiltersInDetailedSearch();
+        waitFor(700);
+
         setNameInDetailedSearch(name);
         applyDetailedSearch();
         wait.until(ExpectedConditions.or(
@@ -145,7 +151,10 @@ public class AdmissionPage extends BasePage {
     }
 
     public void searchPatientByTag(String tagText) {
+
         openDetailedSearchPanel();
+        waitFor(700);
+        clearFiltersInDetailedSearch();
         selectTagInDetailedSearch(tagText);
         applyDetailedSearch();
     }
@@ -258,9 +267,10 @@ public class AdmissionPage extends BasePage {
                         By.xpath("//div[label[contains(normalize-space(),'Doğum Tarihi')]]//input")
                 )
         );
-        birthDateField.click();
+
         birthDateField.sendKeys(Keys.chord(Keys.CONTROL, "a"));
         birthDateField.sendKeys(dogumTarihi);
+        birthDateField.sendKeys(Keys.TAB);
 
         if (cinsiyet != null && !cinsiyet.isBlank()) {
             WebElement genderField = wait.until(
@@ -547,6 +557,36 @@ public class AdmissionPage extends BasePage {
         header.click();
         waitFor(300);
     }
+    private int getColumnIndexByHeader(String headerText) {
+
+        List<WebElement> headers = driver.findElements(
+                By.xpath("//span[contains(@class,'e-headertext')]")
+        );
+
+        for (int i = 0; i < headers.size(); i++) {
+            String text = headers.get(i).getText().trim();
+
+            if (text.equalsIgnoreCase(headerText)) {
+                return i + 1;
+            }
+        }
+        throw new RuntimeException("Header bulunamadı: " + headerText);
+    }
+
+    public void clearSearchBoxAndEnter() {
+
+        By searchInput = By.id("search-input");
+
+        WebElement input = wait.until(
+                ExpectedConditions.elementToBeClickable(searchInput)
+        );
+
+        input.click();
+        input.sendKeys(Keys.CONTROL, "a");
+        input.sendKeys(Keys.DELETE);
+
+        input.sendKeys(Keys.ENTER);
+    }
 
 
     public boolean allFiltersMatch(String branch, String doctor, String visitType) {
@@ -557,16 +597,31 @@ public class AdmissionPage extends BasePage {
                 )
         );
 
+        int branchCol    = getColumnIndexByHeader("Şube");
+        int doctorCol    = getColumnIndexByHeader("Doktor");
+        int visitTypeCol = getColumnIndexByHeader("Geliş Tipi");
+
         for (WebElement row : rows) {
 
-            String rowBranch     = row.findElement(By.cssSelector("td:nth-child(2)")).getText().trim();
-            String rowDoctor     = row.findElement(By.cssSelector("td:nth-child(3)")).getText().trim();
-            String rowVisitType  = row.findElement(By.cssSelector("td:nth-child(6)")).getText().trim();
+            String rowBranch = row.findElement(
+                    By.cssSelector("td:nth-child(" + branchCol + ")")
+            ).getText().trim();
+
+            String rowDoctor = row.findElement(
+                    By.cssSelector("td:nth-child(" + doctorCol + ")")
+            ).getText().trim();
+
+            String rowVisitType = row.findElement(
+                    By.cssSelector("td:nth-child(" + visitTypeCol + ")")
+            ).getText().trim();
 
             if (!rowBranch.equals(branch)) return false;
             if (!rowDoctor.equals(doctor)) return false;
-            if (!rowVisitType.equals(visitType)) return false;}
+            if (!rowVisitType.equals(visitType)) return false;
+        }
+
         return true;
+
     }
     public void waitForResults() {
      waitFor(3000);
@@ -855,6 +910,17 @@ public class AdmissionPage extends BasePage {
 
         WebElement option = wait.until(ExpectedConditions.elementToBeClickable(
                 By.xpath("//*[normalize-space()='Pasif Et']")
+        ));
+
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", option);
+    }
+    public void clickActiveOption() {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+
+        wait.until(d -> d.getPageSource().contains("Aktif Et"));
+
+        WebElement option = wait.until(ExpectedConditions.elementToBeClickable(
+                By.xpath("//*[normalize-space()='Aktif Et']")
         ));
 
         ((JavascriptExecutor) driver).executeScript("arguments[0].click();", option);

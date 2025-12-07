@@ -84,10 +84,63 @@ Feature:Tıbbi işlemler - iş listesi
     Then Asi basariyla kaydedilmelidir
 
 
+  Scenario: Ozel Ilaclar sayfasi goruntulenir
+    When Kullanici Tibbi Islemler modulune tiklar
+    When Tanımlar menüsüne tıklanır
+    Then Ozel Ilaclar sayfasi yuklenmis olmalidir
 
+  Scenario: Ozel Ilac arama calisir
+    When Kullanici Tibbi Islemler modulune tiklar
+    When Tanımlar menüsüne tıklanır
+    Then Ozel Ilaclar sayfasi yuklenmis olmalidir
+    When Arama alanina "Contramal 11" yazilip Entera basilir
+    Then Liste yalnizca "Contramal 11" iceren kayitlari gostermelidir
 
+  Scenario: Ozel ilac basariyla eklenir
+    When Kullanici Tibbi Islemler modulune tiklar
+    When Tanımlar menüsüne tıklanır
+    Then Ozel Ilaclar sayfasi yuklenmis olmalidir
+    When Yeni Ekle butonuna tiklanir
+    And Ad alanina "Otomasyon Deneme" yazilir
+    And Barkod alanina "121211212121" yazilir
+    And Recete Turu olarak "Kırmızı" secilir
+    And Kaydet butonuna tiklanir
+    Then Ozel ilac basariyla kaydedilmelidir
 
+  Scenario: Zorunlu alanlar bos birakilarak kaydetmeye calisilir
+    When Kullanici Tibbi Islemler modulune tiklar
+    When Tanımlar menüsüne tıklanır
+    Then Ozel Ilaclar sayfasi yuklenmis olmalidir
+    When Yeni Ekle butonuna tiklanir
+    And Kaydet butonuna tiklanir
+    Then Ad alani icin "Ad alanı gereklidir." uyarisi gorulmelidir
+    And Barkod alani icin "Barkod alanı gereklidir." uyarisi gorulmelidir
+    And Recete Turu alani icin "Reçete Türü alanı gereklidir." uyarisi gorulmelidir
 
+  Scenario: Ozel Ilac tekrar pasif edilebilir
+    When Kullanici Tibbi Islemler modulune tiklar
+    When Tanımlar menüsüne tıklanır
+    Then Ozel Ilaclar sayfasi yuklenmis olmalidir
+    When Arama alanina "Otomasyon" yazilip Entera basilir
+    When "Otomasyon" icin uc nokta menusune tiklanir
+    And Düzenle menüsünden Pasif Et seçilir
+    And Aksiyon onaylanir
+    Then Kaydin durumu "Pasif" olmalidir
 
+  Scenario: Ozel Ilac tekrar aktif edilebilir
+    When Kullanici Tibbi Islemler modulune tiklar
+    When Tanımlar menüsüne tıklanır
+    Then Ozel Ilaclar sayfasi yuklenmis olmalidir
+  When Özel İlaç Detayli filtre acilir temizlenir ve uygulanir
+    When Arama alanina "Otomasyon" yazilip Entera basilir
+    When "Otomasyon" icin uc nokta menusune tiklanir
+    And Düzenle menüsünden Aktif Et seçilir
+    And Aksiyon onaylanir
+    Then Kaydin durumu "Aktif" olmalidir
+
+  Scenario: Muayene Zorunlu Alanlar Sayfasına Gidilir
+    When Kullanici Tibbi Islemler modulune tiklar
+    When Tanımlar menüsüne tıklanır
+    When Muayene Zorunlu Alanlar menusune tiklanir
 
 

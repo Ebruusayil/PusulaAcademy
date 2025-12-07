@@ -26,7 +26,7 @@ Feature: Hasta Kabul modülü - navigasyon ve hasta arama
   Scenario: Geçersiz TC ile hasta bulunamamalıdır
     Given kullanıcı Hasta Kabul modülüne gider
     And Hasta Arama ekranı görüntülenmiş olmalıdır
-    When kullanıcı TC "91620921644" ile hasta arar
+    When kullanıcı TC "99620921644" ile hasta arar
     Then hasta arama sonuçlarında ilgili hasta görünmemelidir
   @patientSearch @positive
   Scenario: Ada göre hasta aranabilmelidir
@@ -53,7 +53,7 @@ Feature: Hasta Kabul modülü - navigasyon ve hasta arama
     Given kullanıcı Hasta Kabul modülüne gider
     And Hasta Arama ekranı görüntülenmiş olmalıdır
     When kullanıcı yeni hasta ekleme formunu açar
-    And kullanıcı TC "12345678902" ad "Ebru" soyad "Sayil" doğum tarihi "01.01.1990" cinsiyet "Kadın" telefon "5551234567" e-posta "testhasta@example.com" ile zorunlu hasta bilgilerini doldurur
+    And kullanıcı TC "12345678902" ad "Ebru" soyad "Sayil" doğum tarihi " 01.01.1990" cinsiyet "Kadın" telefon "5551234567" e-posta "testhasta@example.com" ile zorunlu hasta bilgilerini doldurur
     And kullanıcı hasta kaydını kaydeder
     Then hasta kaydı başarıyla tamamlanmış olmalıdır
 

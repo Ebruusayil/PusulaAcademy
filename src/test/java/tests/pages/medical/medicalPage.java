@@ -10,6 +10,7 @@ import tests.pages.BasePage;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.Duration;
+import java.util.List;
 
 public class medicalPage extends BasePage {
     public medicalPage(WebDriver driver) {
@@ -209,6 +210,7 @@ public class medicalPage extends BasePage {
                 By.xpath("//button[@type='submit' and normalize-space()='Kaydet']")
         ));
         kaydetBtn.click();
+        waitFor(500);
     }
 
     public void verifyFormUpdated() {
@@ -1085,32 +1087,6 @@ public class medicalPage extends BasePage {
         confirmButton.click();
     }
 
-    public void clickCancelInvoiceAndPayments() {
-
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        JavascriptExecutor js = (JavascriptExecutor) driver;
-
-        WebElement moreButton = wait.until(
-                ExpectedConditions.elementToBeClickable(
-                        By.cssSelector("button.e-dropdown-btn")
-                )
-        );
-
-        js.executeScript("arguments[0].click();", moreButton);
-
-        WebElement cancelItem = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(
-                        By.xpath("//li[contains(@class,'e-item') and normalize-space()='Fatura ve Ödemeleri İptal Et']")
-                )
-        );
-
-        js.executeScript(
-                "arguments[0].scrollIntoView({block:'center'});" +
-                        "arguments[0].click();",
-                cancelItem
-        );
-    }
-
 
     public void clickCancelMenuItem() {
         wait.until(ExpectedConditions.elementToBeClickable(
@@ -1212,7 +1188,267 @@ public class medicalPage extends BasePage {
         ((JavascriptExecutor) driver)
                 .executeScript("arguments[0].click();", more);
     }
+    public void clickDefinitionsMenu() {
 
+        By definitionsMenu = By.id("MenuItem_TreatmentService");
+
+        WebElement menu = wait.until(
+                ExpectedConditions.elementToBeClickable(definitionsMenu)
+        );
+
+        try {
+            menu.click();
+        } catch (Exception e) {
+            jsClick(menu);
+        }
+    }
+    public void verifyCustomDrugsPageLoaded() {
+
+        By customDrugMenu = By.id("MenuItem_TreatmentService_CustomDrug");
+
+        wait.until(
+                ExpectedConditions.visibilityOfElementLocated(customDrugMenu)
+        );
+    }
+    public void searchDrugByName(String text) {
+
+        By searchBox = By.xpath("//input[@placeholder='Ara']");
+
+        WebElement input = wait.until(
+                ExpectedConditions.elementToBeClickable(searchBox)
+        );
+
+        input.sendKeys(text);
+        input.sendKeys(Keys.ENTER);
+        waitFor(750);
+    }
+    public boolean verifyDrugNameFiltered(String expectedText) {
+
+        List<WebElement> rows = wait.until(
+                ExpectedConditions.visibilityOfAllElementsLocatedBy(
+                        By.xpath("//tbody//tr")
+                )
+        );
+
+        if (rows.isEmpty()) {
+            throw new RuntimeException("Liste bos geldi!");
+        }
+
+        for (WebElement row : rows) {
+            String drugName = row
+                    .findElement(By.cssSelector("td:nth-child(1)"))
+                    .getText()
+                    .trim();
+
+            if (!drugName.contains(expectedText)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public boolean isDrugCreated(String expectedName) {
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(
+                By.xpath("//td[1][contains(normalize-space(),'" + expectedName + "')]")
+        )).isDisplayed();
+    }
+
+    public void selectReceteTuru(String optionText) {
+
+        By dropdown = By.xpath(
+                "//label[normalize-space()='Reçete Türü']" +
+                        "/following-sibling::*//span[contains(@class,'e-ddl')]"
+        );
+
+        WebElement ddl = wait.until(ExpectedConditions.elementToBeClickable(dropdown));
+        ddl.click();
+
+        By option = By.xpath("//li[normalize-space()='" + optionText + "']");
+        wait.until(ExpectedConditions.elementToBeClickable(option)).click();
+        waitFor(700);
+    }
+    public void fillAd(String text) {
+        WebElement input = wait.until(
+                ExpectedConditions.elementToBeClickable(
+                        By.xpath("//label[normalize-space()='Ad']/following::input[1]")
+                )
+        );
+        input.sendKeys(text);
+    }
+
+    public void editAd(String text) {
+
+        By adInput = By.xpath(
+                "//label[normalize-space()='Ad']/following::input[1]"
+        );
+
+        WebElement input = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(adInput)
+        );
+
+        ((JavascriptExecutor) driver)
+                .executeScript("arguments[0].scrollIntoView({block:'center'});", input);
+
+        try {
+            input.click();
+        } catch (Exception e) {
+            ((JavascriptExecutor) driver)
+                    .executeScript("arguments[0].click();", input);
+        }
+        input.sendKeys(Keys.CONTROL, "a");
+        input.sendKeys(Keys.DELETE);
+        input.sendKeys(text);
+    }
+
+
+    public void fillBarkod(String barkod) {
+        WebElement input = wait.until(
+                ExpectedConditions.elementToBeClickable(
+                        By.xpath("//label[normalize-space()='Barkod']/following::input[1]")
+                )
+        );
+        input.sendKeys(barkod);
+    }
+    public void clickYeniEkle() {
+        By yeniEkleBtn = By.xpath("//button[.//text()[normalize-space()='Yeni Ekle']]");
+        wait.until(ExpectedConditions.elementToBeClickable(yeniEkleBtn)).click();
+    }
+    public boolean isValidationMessageVisible(String messageText) {
+
+        By message = By.xpath(
+                "//div[contains(@class,'validation-message') and normalize-space()='" + messageText + "']"
+        );
+
+        return wait.until(
+                ExpectedConditions.visibilityOfElementLocated(message)
+        ).isDisplayed();
+    }
+    public void clickEditOption() {
+
+        By editOption = By.xpath(
+                "//li[.//text()[normalize-space()='Düzenle']]"
+        );
+
+        WebElement edit = wait.until(
+                ExpectedConditions.elementToBeClickable(editOption)
+        );
+
+        edit.click();
+    }
+
+    public void confirmAction() {
+
+        By confirmButton = By.xpath(
+                "//button[normalize-space()='Evet' or normalize-space()='Onayla']"
+        );
+
+        WebElement confirm = wait.until(
+                ExpectedConditions.elementToBeClickable(confirmButton)
+        );
+
+        confirm.click();
+    }
+    public void clickPasifEtOption() {
+
+        By pasifEtOption = By.xpath(
+                "//li[.//text()[normalize-space()='Pasif Et']]"
+        );
+
+        WebElement pasifEt = wait.until(
+                ExpectedConditions.elementToBeClickable(pasifEtOption)
+        );
+
+        pasifEt.click();
+    }
+    public void clickAktifEtOption() {
+
+        By aktifEtOption = By.xpath(
+                "//li[.//text()[normalize-space()='Aktif Et']]"
+        );
+
+        WebElement aktifEt = wait.until(
+                ExpectedConditions.elementToBeClickable(aktifEtOption)
+        );
+
+        aktifEt.click();
+    }
+
+    public void clickThreeDotsForDrug(String text) {
+
+        By caretButton = By.xpath(
+                "//tr[td[contains(normalize-space(),'" + text + "')]]//button[contains(@class,'e-dropdown-btn')]"
+        );
+
+        WebElement btn = wait.until(
+                ExpectedConditions.elementToBeClickable(caretButton)
+        );
+
+        ((JavascriptExecutor) driver)
+                .executeScript("arguments[0].scrollIntoView({block:'center'});", btn);
+
+        ((JavascriptExecutor) driver)
+                .executeScript("arguments[0].click();", btn);
+    }
+
+    public boolean verifyStatus(String expectedStatus) {
+
+        List<WebElement> headers = driver.findElements(
+                By.xpath("//th[.//span[@class='e-headertext']]")
+        );
+
+        int durumIndex = -1;
+
+        for (int i = 0; i < headers.size(); i++) {
+            String headerText = headers.get(i)
+                    .findElement(By.cssSelector("span.e-headertext"))
+                    .getText().trim();
+
+            if (headerText.equalsIgnoreCase("Durum")) {
+                durumIndex = i + 1;
+                break;
+            }
+        }
+
+        if (durumIndex == -1)
+            throw new RuntimeException("Durum kolonu bulunamadı!");
+        By durumCell = By.xpath("//tr[1]/td[" + durumIndex + "]//div");
+        WebElement cell = wait.until(ExpectedConditions.visibilityOfElementLocated(durumCell));
+
+        String cellText = cell.getText().trim();
+
+        return cellText.equalsIgnoreCase(expectedStatus);
+    }
+    public void clearAndApplyDetailedFilterForDrugs() {
+
+        By filterButton = By.xpath(
+                "//button[.//span[contains(@class,'e-filter')]]"
+        );
+
+        WebElement filterBtn = wait.until(
+                ExpectedConditions.elementToBeClickable(filterButton)
+        );
+        jsClick(filterBtn);
+        By clearButton = By.xpath("//button[normalize-space()='Temizle']");
+        WebElement clearBtn = wait.until(
+                ExpectedConditions.elementToBeClickable(clearButton)
+        );
+        jsClick(clearBtn);
+        By applyButton = By.xpath("//button[normalize-space()='Uygula']");
+        WebElement applyBtn = wait.until(
+                ExpectedConditions.elementToBeClickable(applyButton)
+        );
+        jsClick(applyBtn);
+    }
+    public void openExaminationRequiredFieldsPage() {
+
+        By menuItem = By.id("MenuItem_TreatmentService_ExaminationRequirement");
+
+        WebElement btn = wait.until(
+                ExpectedConditions.elementToBeClickable(menuItem)
+        );
+
+        jsClick(btn);
+    }
 
 }
 

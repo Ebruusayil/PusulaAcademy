@@ -304,6 +304,10 @@ public class AdmissionSteps {
     public void selectThisMonth() {
         admissionPage.selectThisMonth();
     }
+    @When("arama alani temizlenir ve enter tusuna basilir")
+    public void arama_alani_temizlenir_ve_enter_tusuna_basilir() {
+        admissionPage.clearSearchBoxAndEnter();
+    }
 
     @Then("kullanıcı bu ay seçeneğini seçtikten sonra kayıt sayısını alır")
     public void getCountAfter() {
@@ -349,6 +353,11 @@ public class AdmissionSteps {
     @When("kullanıcı detaylı arama penceresinde Uygula butonuna tıklar")
     public void clickDetailSearchApply() {
        admissionPage.clickVisitTypesDetailApply();
+        try {
+            Thread.sleep(5000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
 
     @Then("vizit tipleri tablosunda listelenen kayıtların Ad kolonu {string} metnini içermelidir")
@@ -388,6 +397,16 @@ public class AdmissionSteps {
     public void userClicksPassiveOption(String optionText) {
 
         admissionPage.clickPassiveOption();
+        try {
+            Thread.sleep(7000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+    @And("kullanıcı ilk satırdaki vizit tipini Aktif etmek için {string} seçeneğine tıklar")
+    public void userClicksActivOption(String optionText) {
+
+        admissionPage.clickActiveOption();
         try {
             Thread.sleep(7000);
         } catch (InterruptedException e) {

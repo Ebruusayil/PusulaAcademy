@@ -15,9 +15,9 @@ Feature: Hasta Kabul - Tanımlar Sayfası
   Scenario: Vizit tipleri sayfasında detaylı arama ile ada göre filtreleme yapılabilmelidir
     Given kullanıcı Tanımlar menüsüne tıklar
     When kullanıcı vizit tipleri sayfasında detaylı arama penceresini açar
-    And kullanıcı detaylı arama penceresinde Ad alanına "Sağlık" yazar
+    And kullanıcı detaylı arama penceresinde Ad alanına "Göz Ölçüm Odası 4" yazar
     And kullanıcı detaylı arama penceresinde Uygula butonuna tıklar
-    Then vizit tipleri tablosunda listelenen kayıtların Ad kolonu "Sağlık" metnini içermelidir
+    Then vizit tipleri tablosunda listelenen kayıtların Ad kolonu "Göz Ölçüm Odası 4" metnini içermelidir
 
   Scenario: Vizit tipleri sayfasında geliş tipine göre filtreleme yapılabilmelidir
     Given kullanıcı Tanımlar menüsüne tıklar
@@ -39,6 +39,9 @@ Feature: Hasta Kabul - Tanımlar Sayfası
     And kullanıcı ilk satırdaki vizit tipini pasif etmek için "Pasif Et" seçeneğine tıklar
     And kullanıcı vizit tipini pasife alma onay penceresinde "Evet" butonuna tıklar
     Then ilk satırdaki vizit tipi kaydının durumu Pasif olmalıdır
+    Then kullanıcı ilk satırdaki vizit tipinin işlem menüsünü (üç nokta butonunu) açar
+    And kullanıcı ilk satırdaki vizit tipini Aktif etmek için "Aktif Et" seçeneğine tıklar
+    And kullanıcı vizit tipini pasife alma onay penceresinde "Evet" butonuna tıklar
 
   Scenario: Vizit tipinin adı düzenlenerek Otomasyon_Deneme olarak güncellenmelidir
     Given kullanıcı Tanımlar menüsüne tıklar
