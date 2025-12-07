@@ -30,6 +30,7 @@ public class LoginPage extends BasePage {
     }
     public void open()
     {openUrl(url);}
+//Github Deneme commit
 
     public boolean isOnLoginPage() {
         return isDisplayed(loginTitle);
