@@ -144,11 +144,35 @@ public class AdmissionPage extends BasePage {
 
 
     public void selectTagInDetailedSearch(String tagText) {
-        click(tagsDropdown);
-        wait.until(ExpectedConditions.visibilityOfElementLocated(tagsListContainer));
-        By tagOption = getTagOptionLocator(tagText);
-        click(tagOption);
+
+        By dropdownWrapper = By.xpath(
+                "//label[normalize-space()='Etiketler']" +
+                        "/following-sibling::div//div[contains(@class,'e-multi-select-wrapper')]"
+        );
+
+        WebElement wrapper = wait.until(
+                ExpectedConditions.elementToBeClickable(dropdownWrapper)
+        );
+
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].click();", wrapper
+        );
+
+        By popupList = By.xpath("//ul[contains(@class,'e-list-parent')]");
+        wait.until(ExpectedConditions.visibilityOfElementLocated(popupList));
+
+        By option = By.xpath(
+                "//li[.//span[normalize-space()='" + tagText + "']]"
+        );
+
+        WebElement tag = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(option)
+        );
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].click();", tag
+        );
     }
+
 
     public void searchPatientByTag(String tagText) {
 
@@ -296,6 +320,24 @@ public class AdmissionPage extends BasePage {
         emailField.sendKeys(Keys.chord(Keys.CONTROL, "a"));
         emailField.sendKeys(email);
     }
+    public void setDogumTarihi(String dogumTarihi) {
+
+        By birthDate = By.xpath("//input[contains(@class,'e-datepicker')]");
+
+        WebElement birthDateField = wait.until(
+                ExpectedConditions.elementToBeClickable(birthDate)
+        );
+
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        js.executeScript(
+                "arguments[0].value = arguments[1];" +
+                        "arguments[0].dispatchEvent(new Event('input'));" +
+                        "arguments[0].dispatchEvent(new Event('change'));",
+                birthDateField, dogumTarihi
+        );
+
+        birthDateField.sendKeys(Keys.TAB);
+    }
 
     public void saveNewPatient() {
         By saveButton = By.xpath("//button[contains(.,'Kaydet')]");
@@ -415,7 +457,7 @@ public class AdmissionPage extends BasePage {
         );
 
         ((JavascriptExecutor) driver).executeScript("arguments[0].click();", button);
-
+waitFor(500);
     }
 
 
@@ -455,11 +497,13 @@ public class AdmissionPage extends BasePage {
         );
 
         ((JavascriptExecutor) driver).executeScript("arguments[0].click();", option);
+        waitFor(500);
     }
 
     @FindBy(xpath = "//button[normalize-space()='Uygula']")
     private WebElement applyButton;
     public void clickApplyButton() {
+        waitFor(500);
         applyButton.click();
         waitFor(500);
     }
@@ -726,6 +770,7 @@ public class AdmissionPage extends BasePage {
 
     public void clickDefinitionsMenu() {
         wait.until(ExpectedConditions.elementToBeClickable(admissionModuleMenu)).click();
+        waitFor(750);
     }
 
     public boolean isDefinitionsPageOpened() {
@@ -764,7 +809,7 @@ public class AdmissionPage extends BasePage {
         WebElement applyButton = wait.until(ExpectedConditions
                 .elementToBeClickable(visitTypesDetailApplyButton));
         applyButton.click();
-
+waitFor(750);
 
     }
 
@@ -799,6 +844,21 @@ public class AdmissionPage extends BasePage {
             }
         }
         return true;
+    }
+    public void clearAdmissionSearchAndEnter() {
+
+        By searchInput = By.id("search-input");
+
+        WebElement input = wait.until(
+                ExpectedConditions.elementToBeClickable(searchInput)
+        );
+
+
+        input.click();
+        input.sendKeys(Keys.CONTROL, "a");
+        input.sendKeys(Keys.DELETE);
+        input.sendKeys(Keys.ENTER);
+        waitFor(500);
     }
 
     private By detailSearchClearButton = By.xpath("//button[normalize-space()='Temizle']");
@@ -838,6 +898,7 @@ public class AdmissionPage extends BasePage {
                 By.xpath(".//li[normalize-space()='" + text + "']")
         );
         option.click();
+        waitFor(750);
     }
 
     public String getArrivalTypeOfRow(int rowIndex) {
@@ -1062,10 +1123,12 @@ public class AdmissionPage extends BasePage {
     }
 
     public void clickTagAddButton() {
+        waitFor(750);
         WebElement btn = wait.until(ExpectedConditions.elementToBeClickable(
                 By.xpath("//button[contains(.,'Yeni Ekle')]")
         ));
         btn.click();
+        waitFor(750);
     }
 
 

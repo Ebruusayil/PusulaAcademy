@@ -35,10 +35,9 @@ Feature:Randevu modülü - Randevular
     Then Geldi sayısının arttığı görülür
     And admission tiklanir
     And hasta kabul kaydedilir
-    And Finans kart butonuna tıklanır
     Given Randevu sayfası yüklendi
 
-  Scenario: Randevu filtresinden şube, departman ve kaynak seçerek sonuçları2 listeleme
+  Scenario: Randevu ekranında etkinil ekleme - silme
     When Uygun bir zaman dilimine tıklanır
     When Etkinlik tabina tiklanir
     And Aciklama alanina "Seminer" yazilir

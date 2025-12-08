@@ -24,6 +24,7 @@ public class medicalPage extends BasePage {
                 )
         );
         tibbiIslemlerBtn.click();
+        waitFor(800);
     }
 
     public void searchPatientAndEnter(String patientName) {
@@ -122,6 +123,59 @@ public class medicalPage extends BasePage {
         );
 
     }
+    public void clickNewAmeliyatFormCard() {
+
+        By latestVisitCard =
+                By.xpath("(//p[@class='text-sm font-semibold']/ancestor::div[contains(@class,'flex')])[1]");
+
+        WebElement card = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(latestVisitCard)
+        );
+
+        By addFormBtnInsideCard =
+                By.xpath(".//button[.//i[contains(@class,'hgs-editor-post-add')]]");
+
+        WebElement addBtn = card.findElement(addFormBtnInsideCard);
+        wait.until(ExpectedConditions.elementToBeClickable(addBtn)).click();
+
+        WebElement ameliyatBtn = wait.until(
+                ExpectedConditions.presenceOfElementLocated(
+                        By.xpath("//button[normalize-space()='Ameliyat Raporu']")
+                )
+        );
+
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].click();", ameliyatBtn
+        );
+
+    }
+
+    public void clickVitalBulgularFormCard() {
+
+        By latestVisitCard =
+                By.xpath("(//p[@class='text-sm font-semibold']/ancestor::div[contains(@class,'flex')])[1]");
+
+        WebElement card = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(latestVisitCard)
+        );
+
+        By addFormBtnInsideCard =
+                By.xpath(".//button[.//i[contains(@class,'hgs-editor-post-add')]]");
+
+        WebElement addBtn = card.findElement(addFormBtnInsideCard);
+        wait.until(ExpectedConditions.elementToBeClickable(addBtn)).click();
+
+        WebElement vitalBulgularBtn = wait.until(
+                ExpectedConditions.presenceOfElementLocated(
+                        By.xpath("//button[normalize-space()='Vital Bulgular']")
+                )
+        );
+
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].click();", vitalBulgularBtn
+        );
+
+    }
 
     public void selectMuayeneFormType() {
 
@@ -143,7 +197,45 @@ public class medicalPage extends BasePage {
         );
     }
 
+    public void selectAmeliyatFormType() {
 
+
+        wait.until(driver ->
+                !driver.findElements(
+                        By.xpath("//button[normalize-space()='Ameliyat Raporu']")
+                ).isEmpty()
+        );
+
+        WebElement btn = driver.findElement(
+                By.xpath("//button[normalize-space()='Ameliyat Raporu']")
+        );
+
+
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].scrollIntoView({block:'center'}); arguments[0].click();",
+                btn
+        );
+    }
+
+    public void selectVitalType() {
+
+
+        wait.until(driver ->
+                !driver.findElements(
+                        By.xpath("//button[normalize-space()='Vital Bulgular']")
+                ).isEmpty()
+        );
+
+        WebElement btn = driver.findElement(
+                By.xpath("//button[normalize-space()='Vital Bulgular']")
+        );
+
+
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].scrollIntoView({block:'center'}); arguments[0].click();",
+                btn
+        );
+    }
 
     public void openFormTemplateList() {
         By notesIconBtn = By.xpath("//button[.//span[contains(@class,'hgo-notes-01')]]");
@@ -181,12 +273,131 @@ public class medicalPage extends BasePage {
         ((JavascriptExecutor) driver).executeScript("arguments[0].click();", uygula);
     }
 
+    public void selectKalpFormAndApply() {
+
+
+        By kalpText = By.xpath(
+                "//p[normalize-space()='kalp']"
+        );
+
+        WebElement kalp = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(kalpText)
+        );
+
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].scrollIntoView({block:'center'}); arguments[0].click();",
+                kalp
+        );
+
+        By applyBtn = By.xpath("//button[normalize-space()='Uygula']");
+        WebElement uygula = wait.until(
+                ExpectedConditions.presenceOfElementLocated(applyBtn)
+        );
+
+        wait.until(driver -> uygula.isEnabled());
+waitFor(750);
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", uygula);
+    }
+
+    public void selectVitalAndApply() {
+
+
+        By kalpText = By.xpath(
+                "//p[normalize-space()='deneme']"
+        );
+
+        WebElement kalp = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(kalpText)
+        );
+
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].scrollIntoView({block:'center'}); arguments[0].click();",
+                kalp
+        );
+
+        By applyBtn = By.xpath("//button[normalize-space()='Uygula']");
+        WebElement uygula = wait.until(
+                ExpectedConditions.presenceOfElementLocated(applyBtn)
+        );
+
+        wait.until(driver -> uygula.isEnabled());
+        waitFor(750);
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", uygula);
+    }
+
     public void hoverMuayeneForm() {
         Actions actions = new Actions(driver);
         WebElement card = wait.until(ExpectedConditions.visibilityOfElementLocated(
                 By.xpath("//div[.//text()[normalize-space()='Muayene Formu']]")
         ));
         actions.moveToElement(card).perform();
+    }
+
+
+    public void editAmeliyatEkibi(String text) {
+
+        By textarea = By.xpath(
+                "//textarea[@placeholder='Ameliyat Ekibini Lütfen Girin']"
+        );
+
+        WebElement alan = wait.until(
+                ExpectedConditions.elementToBeClickable(textarea)
+        );
+
+        alan.click();
+        alan.sendKeys(Keys.CONTROL, "a");
+        alan.sendKeys(Keys.DELETE);
+        alan.sendKeys(text);
+    }
+    public void editVitalAgriAciklamasi(String text) {
+
+        By textarea = By.xpath(
+                "//textarea[contains(@class,'e-textarea')]"
+        );
+
+        WebElement alan = wait.until(
+                ExpectedConditions.elementToBeClickable(textarea)
+        );
+
+        alan.click();
+        alan.sendKeys(Keys.CONTROL, "a");
+        alan.sendKeys(Keys.DELETE);
+        alan.sendKeys(text);
+    }
+
+
+    public void hoverAmeliyatRaporu() {
+        Actions actions = new Actions(driver);
+
+        WebElement firstCard = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(
+                        By.xpath(
+                                "(//span[normalize-space()='Ameliyat Raporu']" +
+                                        "/ancestor::div[contains(@class,'flex flex-col py-3')])[1]"
+                        )
+                )
+        );
+
+        actions.moveToElement(firstCard)
+                .pause(Duration.ofMillis(400))
+                .perform();
+    }
+
+    public void hoverFirstVitalBulgular() {
+        Actions actions = new Actions(driver);
+
+        WebElement firstCard = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(
+                        By.xpath(
+                                "(//span[normalize-space()='Vital Bulgular']" +
+                                        "/ancestor::div[contains(@class,'flex flex-col py-3')])[1]"
+                        )
+                )
+        );
+
+        actions.moveToElement(firstCard)
+                .pause(Duration.ofMillis(400))
+                .perform();
     }
 
     public void clickEditIcon() {
@@ -219,6 +430,33 @@ public class medicalPage extends BasePage {
         ));
     }
 
+    public void verifyAmeliyatEkibiUpdated(String expectedText) {
+
+        By ameliyatEkibiText = By.xpath(
+                "//span[contains(@class,'truncate') and normalize-space()='" + expectedText + "']"
+        );
+
+        WebElement text = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(ameliyatEkibiText)
+        );
+
+        Assert.assertTrue(text.isDisplayed());
+    }
+    public void verifyVitalBulgularAgriAciklamasiUpdated(String expectedText) {
+
+        By agriAciklamasi = By.xpath(
+                "//span[normalize-space()='Ağrı Açıklaması']" +
+                        "/following-sibling::span[contains(normalize-space(),'" + expectedText + "')]"
+        );
+
+        WebElement text = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(agriAciklamasi)
+        );
+
+        Assert.assertTrue(text.isDisplayed());
+    }
+
+
     public void clickDeleteIcon() {
 
         By deleteBtn = By.xpath(
@@ -235,11 +473,60 @@ public class medicalPage extends BasePage {
                 "arguments[0].click();", delete
         );
     }
+    public void clickEditIconInAmeliyatRaporu() {
+
+        By editBtn = By.xpath(
+                "//span[normalize-space()='Ameliyat Raporu']" +
+                        "/ancestor::div[contains(@class,'flex flex-col')]" +
+                        "//button[.//span[contains(@class,'hgo-education-pencil')]]"
+        );
+
+        WebElement edit = wait.until(
+                ExpectedConditions.elementToBeClickable(editBtn)
+        );
+
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].click();", edit
+        );
+    }
+
+    public void clickDeleteIconInAmeliyatRaporu() {
+
+        By deleteBtn = By.xpath(
+                "//span[normalize-space()='Ameliyat Raporu']" +
+                        "/ancestor::div[contains(@class,'flex flex-col')]" +
+                        "//button[.//span[contains(@class,'e-trash')]]"
+        );
+
+        WebElement delete = wait.until(
+                ExpectedConditions.elementToBeClickable(deleteBtn)
+        );
+
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].click();", delete
+        );
+    }
+
 
     public boolean isMuayeneFormDeleted() {
-        return driver.findElements(
-                By.xpath("//div[.//text()[normalize-space()='kalp ağrısı düzenlendi 2']]")
-        ).isEmpty();
+
+        By deletedItem = By.xpath(
+                "//div[.//text()[normalize-space()='kalp ağrısı düzenlendi 2']]"
+        );
+
+        return wait.until(
+                ExpectedConditions.invisibilityOfElementLocated(deletedItem)
+        );
+    }
+    public boolean isVitalBulgularDeleted() {
+
+        By deletedItem = By.xpath(
+                "//div[.//text()[normalize-space()='sancılı ağrı']]"
+        );
+
+        return wait.until(
+                ExpectedConditions.invisibilityOfElementLocated(deletedItem)
+        );
     }
 
     public void confirmDelete() {
@@ -251,6 +538,8 @@ public class medicalPage extends BasePage {
         );
 
         evet.click();
+
+        waitFor(750);
     }
 
     public void clickVucutOlcumleriArrow() {
@@ -1262,7 +1551,7 @@ public class medicalPage extends BasePage {
 
         WebElement ddl = wait.until(ExpectedConditions.elementToBeClickable(dropdown));
         ddl.click();
-
+waitFor(300);
         By option = By.xpath("//li[normalize-space()='" + optionText + "']");
         wait.until(ExpectedConditions.elementToBeClickable(option)).click();
         waitFor(700);
@@ -1449,6 +1738,39 @@ public class medicalPage extends BasePage {
 
         jsClick(btn);
     }
+    public void clickDeleteIconInVitalBulgular() {
+
+        By deleteBtn = By.xpath(
+                "//span[normalize-space()='Vital Bulgular']" +
+                        "/ancestor::div[contains(@class,'flex flex-col')]" +
+                        "//button[.//span[contains(@class,'e-trash')]]"
+        );
+
+        WebElement delete = wait.until(
+                ExpectedConditions.elementToBeClickable(deleteBtn)
+        );
+
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].click();", delete
+        );
+    }
+    public void clickEditIconInVitalBulgular() {
+
+        By editBtn = By.xpath(
+                "//span[normalize-space()='Vital Bulgular']" +
+                        "/ancestor::div[contains(@class,'flex flex-col')]" +
+                        "//button[.//span[contains(@class,'hgo-education-pencil')]]"
+        );
+
+        WebElement edit = wait.until(
+                ExpectedConditions.elementToBeClickable(editBtn)
+        );
+
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].click();", edit
+        );
+    }
+
 
 }
 

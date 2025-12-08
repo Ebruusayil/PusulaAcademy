@@ -38,8 +38,17 @@ public class CatalogSteps {
 
     @And("kullanıcı servis türünü {string} olarak seçer")
     public void kullanici_servis_turu_secer(String tur) {
+        try {
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
         catalogPage.selectServiceType(tur);
-
+        try {
+            Thread.sleep(2000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
 
     @And("kullanıcı kategori eklerken açıklama olarak {string} yazar")
@@ -91,6 +100,11 @@ public class CatalogSteps {
     @When("kullanıcı ilk satırı siler")
     public void ilk_satiri_siler() {
         catalogPage.deleteFirstRow();
+        try {
+            Thread.sleep(5000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
     @When("kullanıcı ilk satırı düzenler")
     public void ilk_satiri_düzenler() {
@@ -142,6 +156,11 @@ public class CatalogSteps {
                 "Kategori ismi güncellenmedi!",
                 catalogPage.isCategoryUpdated(beklenenAd)
                 );
+        try {
+            Thread.sleep(5000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
     @Then("kategori {string} listede bulunmamalıdır")
     public void kategori_listede_bulunmamalidir(String kategoriAdi) {
@@ -185,6 +204,11 @@ public class CatalogSteps {
     public void goToServicesPage()
     {
         catalogPage.goToServicesPage();
+        try {
+            Thread.sleep(5000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
 
     @Then("arama sonucunda ilgili hizmetler listelenmelidir {string}")
@@ -229,7 +253,13 @@ public class CatalogSteps {
         catalogPage.clickSaveButton();
     }
     @Then("zorunlu alan uyarıları görünmelidir")
+
     public void zorunlu_alan_uyarilari_gorunmelidir() {
+        try {
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
         Assert.assertTrue(
                 "Uyarılar görünmedi!",
                 catalogPage.isRequiredWarningsVisible()

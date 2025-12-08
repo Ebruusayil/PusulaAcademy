@@ -72,12 +72,20 @@ Feature:Randevu->tanımlar->randevu Tipleri
     When Kullanıcı detaylı filtre butonuna tıklar
     And Kullanıcı detaylı filtre Temizle butonuna basar
     And Kullanıcı Uygula butonuna basar
-    Then randevu tipi Listesinde "ty" ismi görünmelidir
-    When Kullanıcı "ty" isimli randevu tipinin aksiyon menüsünü açar
-    When Kullanıcı "ty" isimli randevu tipinin düzenle menüsünden Düzenle butonuna tıklar
-    And Randevu Tipi Adını  "ty düzenlendi" olarak düzenler
+    When Kullanıcı arama alanına "nkl" yazar
+    Then randevu tipi Listesinde "nkl" ismi görünmelidir
+    When Kullanıcı "nkl" isimli randevu tipinin aksiyon menüsünü açar
+    When Kullanıcı "nkl" isimli randevu tipinin düzenle menüsünden Düzenle butonuna tıklar
+    And Randevu Tipi Adını  "nkl düzenlendi" olarak düzenler
     And Yeni Randevu Tipi Kaydet butonuna basar
-    Then Yeni eklenen kaydın listede "ty düzenlendi" olarak görünmesi gerekir
+    Then Yeni eklenen kaydın listede "nkl düzenlendi" olarak görünmesi gerekir
+    Then randevu tipi Listesinde "nkl düzenlendi" ismi görünmelidir
+    When Kullanıcı "nkl düzenlendi" isimli randevu tipinin aksiyon menüsünü açar
+    When Kullanıcı "nkl düzenlendi" isimli randevu tipinin düzenle menüsünden Düzenle butonuna tıklar
+    And Randevu Tipi Adını  "nkl" olarak düzenler
+    And Yeni Randevu Tipi Kaydet butonuna basar
+    Then randevu tipi Listesinde "nkl" ismi görünmelidir
+
 
   Scenario: Kullanıcı Randevu Tipini düzenleme iptal Akışı
     When Kullanıcı Randevu modülüne gider
@@ -87,9 +95,10 @@ Feature:Randevu->tanımlar->randevu Tipleri
     When Kullanıcı detaylı filtre butonuna tıklar
     And Kullanıcı detaylı filtre Temizle butonuna basar
     And Kullanıcı Uygula butonuna basar
-    Then randevu tipi Listesinde "ty düzenlendi" ismi görünmelidir
-    When Kullanıcı "ty düzenlendi" isimli randevu tipinin aksiyon menüsünü açar
-    When Kullanıcı "ty düzenlendi" isimli randevu tipinin düzenle menüsünden Düzenle butonuna tıklar
+    When Kullanıcı arama alanına "nkl" yazar
+    Then randevu tipi Listesinde "nkl" ismi görünmelidir
+    When Kullanıcı "nkl" isimli randevu tipinin aksiyon menüsünü açar
+    When Kullanıcı "nkl" isimli randevu tipinin düzenle menüsünden Düzenle butonuna tıklar
     And Renk olarak "Mavi" seçer
     When Kullanıcı İptal butonuna basar
 

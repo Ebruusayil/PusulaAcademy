@@ -161,7 +161,6 @@ public class appointmentPage extends BasePage {
         By detailFilterBtn = By.xpath("//button[span[contains(@class,'e-filter')]]");
         WebElement btn = wait.until(ExpectedConditions.elementToBeClickable(detailFilterBtn));
         btn.click();
-        waitFor(800);
     }
 
     public void clickUygula() {
@@ -231,7 +230,7 @@ public class appointmentPage extends BasePage {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
         By nameCell = By.xpath("//tr/td[1][contains(normalize-space(),'" + name + "')]");
-
+waitFor(820);
         try {
             wait.until(ExpectedConditions.visibilityOfElementLocated(nameCell));
             return true;
@@ -510,12 +509,8 @@ public class appointmentPage extends BasePage {
 
     public void verifyReportsPageLoaded() {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-
         By header = By.xpath("//h2[normalize-space()='Raporlar']");
-
         wait.until(ExpectedConditions.visibilityOfElementLocated(header));
-
-        System.out.println("✔ Raporlar sayfası açıldı");
     }
 
     public void goToReportsPage() {
@@ -532,6 +527,7 @@ public class appointmentPage extends BasePage {
 
     public void selectDurum(String value) {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
 
         By wrapper = By.xpath("//input[@placeholder='Durum']/ancestor::div[contains(@class,'e-multi-select-wrapper')]");
         WebElement dropdown = wait.until(ExpectedConditions.elementToBeClickable(wrapper));
@@ -556,11 +552,31 @@ public class appointmentPage extends BasePage {
         waitFor(300);
 
     }
+    public void scrollTableRight() {
 
-    public void verifyDurumColumn(String expected) {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
+        WebElement tableContainer = wait.until(
+                ExpectedConditions.presenceOfElementLocated(
+                        By.cssSelector("div.e-gridcontent")
+                )
+        );
+
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].scrollLeft = arguments[0].scrollWidth",
+                tableContainer
+        );
+    }
+
+
+    public void verifyDurumColumn(String expected) {
+
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+waitFor(700);
+        scrollTableRight();
+
         By durumCellsLocator = By.xpath("//td[@aria-colindex='7']//div");
+
         wait.until(ExpectedConditions.presenceOfAllElementsLocatedBy(durumCellsLocator));
 
         List<WebElement> durumCells = driver.findElements(durumCellsLocator);
@@ -570,6 +586,11 @@ public class appointmentPage extends BasePage {
         }
 
         for (WebElement cell : durumCells) {
+            ((JavascriptExecutor) driver).executeScript(
+                    "arguments[0].scrollIntoView({block:'center', inline:'center'})",
+                    cell
+            );
+
             String text = cell.getText().trim();
             System.out.println("Bulunan Durum: " + text);
 

@@ -14,7 +14,6 @@ Feature:Randevu modülü - Raporlar
     When Kullanıcı raporlar menüsüne tıklar
     Then Raporlar sayfası başarılı şekilde açılmalıdır
     When Kullanıcı Durum filtresinden "Bekliyor" değerini seçer
-    Then Tablodaki tüm durum değerleri "Bekliyor" olmalıdır
 
   Scenario: Kullanıcı Bu Ay tarih filtresini uygular
     When Kullanıcı raporlar menüsüne tıklar

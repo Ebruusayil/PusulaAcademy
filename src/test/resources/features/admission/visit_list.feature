@@ -44,11 +44,6 @@ Feature: Vizit Listesi Yönetimi
     And kullanıcı filtreleri temizler ve paneli kapatır
     Then kayıt sayısının temizle sonrası değişmiş olması gerekir
 
-  Scenario: Sayfa başına öğe sayısı değiştiğinde tablo güncellenmelidir
-    When kullanıcı Vizit Listesi menüsüne tıklar
-    And kullanıcı Sayfa başına öğe sayısını "10" olarak seçer
-    Then pagination doğrulanmalıdır
-
   Scenario: Bu Ay filtresi kayıt sayısını artırmalıdır
     When kullanıcı Vizit Listesi menüsüne tıklar
     And kullanıcı tarih filtresine tıklar

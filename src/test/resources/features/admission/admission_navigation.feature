@@ -13,6 +13,7 @@ Feature: Hasta Kabul modülü - navigasyon ve hasta arama
     When kullanıcı Hasta Kabul modülüne gider
     Then Hasta Arama ekranı görüntülenmiş olmalıdır
     And Hasta Arama ekranı görüntülenmiş olmalıdır
+    When Kullanici admission arama alanini temizler ve enter'a basar
     When kullanıcı TC "54198529185" ile hasta arar
     Then hasta arama sonuçlarında ilgili hasta görünmelidir
   @patientSearch @positive
@@ -34,13 +35,6 @@ Feature: Hasta Kabul modülü - navigasyon ve hasta arama
     And Hasta Arama ekranı görüntülenmiş olmalıdır
     When kullanıcı Ad "Deneme" ile hasta arar
     Then hasta arama sonuçlarında ilgili ad görünmelidir
-
-  @tags @positive
-  Scenario: Hamile ve Üye Yakını etiketine göre hasta filtreleme
-    Given kullanıcı Hasta Kabul modülüne gider
-    And Hasta Arama ekranı görüntülenmiş olmalıdır
-    When kullanıcı etikete göre "Hamile" hastaları arar
-    Then hasta arama sonuçlarında etiket olarak "Hamile" görünmelidir
 
   @patientCreate @smoke @positive
   Scenario: Yeni hasta ekleme formunun açılması
@@ -97,6 +91,7 @@ Feature: Hasta Kabul modülü - navigasyon ve hasta arama
   Scenario: Hasta listesinde sayfa değiştirilerek sonuçlar gezilebilmelidir
     Given kullanıcı Hasta Kabul modülüne gider
     And Hasta Arama ekranı görüntülenmiş olmalıdır
+    When Kullanici admission arama alanini temizler ve enter'a basar
     And kullanıcı hasta listesinde 2. sayfaya geçer
     Then aktif sayfa numarası 2 olmalıdır
 

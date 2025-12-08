@@ -31,6 +31,10 @@ public class AdmissionSteps {
         searchedTc = tc;
         admissionPage.searchPatientByTc(tc);
     }
+    @When("Kullanici admission arama alanini temizler ve enter'a basar")
+    public void kullanici_admission_arama_alanini_temizler() {
+        admissionPage.clearAdmissionSearchAndEnter();
+    }
 
     @Then("hasta arama sonuçlarında ilgili hasta görünmelidir")
     public void hasta_arama_sonuclarinda_ilgili_hasta_gorunmelidir() {
@@ -113,6 +117,9 @@ public class AdmissionSteps {
             String email) {
 
         admissionPage.fillNewPatientForm(tcNo, ad, soyad, dogumTarihi, cinsiyet, telefon, email);
+            admissionPage.setDogumTarihi("12.05.1998");
+
+
     }
 
     @When("kullanıcı hasta kaydını kaydeder")
@@ -224,6 +231,7 @@ public class AdmissionSteps {
 
     @When("kullanıcı Detaylı Arama filtresini uygular")
     public void applyFilters() {
+
         admissionPage.clickApplyButton();
     }
 
@@ -324,6 +332,7 @@ public class AdmissionSteps {
     @When("kullanıcı Tanımlar menüsüne tıklar")
     public void clickDefinitionsMenu() {
         admissionPage.clickDefinitionsMenu();
+
     }
 
     @Then("Tanımlar sayfası açılmalıdır")
@@ -353,11 +362,7 @@ public class AdmissionSteps {
     @When("kullanıcı detaylı arama penceresinde Uygula butonuna tıklar")
     public void clickDetailSearchApply() {
        admissionPage.clickVisitTypesDetailApply();
-        try {
-            Thread.sleep(5000);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
+
     }
 
     @Then("vizit tipleri tablosunda listelenen kayıtların Ad kolonu {string} metnini içermelidir")
@@ -522,6 +527,7 @@ public class AdmissionSteps {
     @When("kullanıcı {string} butonuna tıklar")
     public void clickTagAddButton(String btnName) {
         admissionPage.clickTagAddButton();
+
     }
 
     @Then("Yeni Ekle popup'ının açıldığını {string} başlığını görerek doğrular")
@@ -617,6 +623,11 @@ public class AdmissionSteps {
     @Then("kullanıcı eklenen kuralın listede göründüğünü doğrular")
     public void verifyRuleList() {
         admissionPage.verifyRuleExists("EKG");
+        try {
+            Thread.sleep(5000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
     @When("kullanıcı Yeni Ekle butonuna tıklar")
     public void kullanıcı_yeni_ekle_butonuna_tıklar() {

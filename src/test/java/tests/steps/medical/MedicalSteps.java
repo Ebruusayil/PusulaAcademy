@@ -43,10 +43,39 @@ public class MedicalSteps {
     public void muayene_ekraninda_yeni_form_kartina_tiklanir() {
         medicalPage.clickNewExaminationCard();
     }
+    @When("Muayene ekraninda yeni ameliyat form kartina tiklanir")
+    public void muayene_ekraninda_yeni_ameliyat_form_kartina_tiklanir() {
+        medicalPage.clickNewAmeliyatFormCard();
+    }
+
+    @When("Muayene ekraninda yeni vital bulgular form kartina tiklanir")
+    public void muayene_ekraninda_yeni_vital_bulgular_kartina_tiklanir() {
+        medicalPage.clickVitalBulgularFormCard();
+    }
 
     @When("Muayene formu turu olarak Muayene Formu secilir")
     public void muayene_formu_turu_olarak_muayene_formu_secilir() {
         medicalPage.selectMuayeneFormType();
+
+        try {
+            Thread.sleep(5000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+    @When("Muayene formu turu olarak Ameliyat Raporu secilir")
+    public void muayene_formu_turu_olarak_Ameliyat_Raporu_secilir() {
+        medicalPage.selectAmeliyatFormType();
+
+        try {
+            Thread.sleep(5000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+    @When("Muayene formu turu olarak vital bulgular secilir")
+    public void vital_oarak_vital_raporu_secilir() {
+        medicalPage.selectVitalType();
 
         try {
             Thread.sleep(5000);
@@ -70,9 +99,42 @@ public class MedicalSteps {
             Thread.currentThread().interrupt();
         }
     }
+    @When("Kalp raporu secilir ve uygulanir")
+    public void kalp_raporu_secilir_ve_uygulanir() {
+        medicalPage.selectKalpFormAndApply();
+
+        try {
+            Thread.sleep(5000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    @When("deneme raporu secilir ve uygulanir")
+    public void vital_bulgu_secilir_ve_uygulanir() {
+        medicalPage.selectVitalAndApply();
+
+        try {
+            Thread.sleep(5000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    @When("Ilk Vital Bulgular karti uzerine gelinir")
+    public void hover_ilk_vital_bulgular() {
+        medicalPage.hoverFirstVitalBulgular();
+    }
+
+
     @When("Muayene formu uzerine gelinir")
     public void muayene_formu_uzerine_gelinir() {
         medicalPage.hoverMuayeneForm();
+    }
+
+    @When("Ameliyat Raporu uzerine gelinir")
+    public void ameliyat_raporu_uzerine_gelinir() {
+        medicalPage.hoverAmeliyatRaporu();
     }
 
     @And("Muayene formu duzenle ikonuna tiklanir")
@@ -85,6 +147,7 @@ public class MedicalSteps {
         medicalPage.updateSikayetText("kalp ağrısı düzenlendi 2");
     }
 
+
     @And("Kaydet butonuna tiklanir")
     public void kaydet_butonuna_tiklanir() {
         medicalPage.clickKaydet();
@@ -94,11 +157,49 @@ public class MedicalSteps {
     public void muayene_formu_basariyla_guncellenir() {
         medicalPage.verifyFormUpdated();
     }
+    @Then("Ameliyat Raporu basariyla guncellenir")
+    public void ameliyat_raporu_basariyla_guncellenir() {
+        medicalPage.verifyAmeliyatEkibiUpdated(
+                "Dr. Ahmet Yılmaz, Dr. Elif Kaya"
+        );
+    }
+
+    @Then("Vital bulgular basariyla guncellenir")
+    public void vital_bulgular_basariyla_guncellenir() {
+        medicalPage.verifyVitalBulgularAgriAciklamasiUpdated("sancılı ağrı");
+    }
+
+
+    @And("Ameliyat ekibi alani temizlenir ve {string} girilir")
+    public void ameliyat_ekibi_duzenlenir(String ekip) {
+        medicalPage.editAmeliyatEkibi(ekip);
+    }
+
+    @And("Agri aciklamasi alani {string} olarak guncellenir")
+    public void agri_aciklamasi_alani_guncellenir(String text) {
+        medicalPage.editVitalAgriAciklamasi(text);
+    }
 
 
     @When("Muayene formu sil ikonuna tiklanir")
     public void muayene_formu_sil_ikonuna_tiklanir() {
         medicalPage.clickDeleteIcon();
+    }
+    @When("Ameliyat raporu sil ikonuna tiklanir")
+    public void ameliyat_raporu_sil_ikonuna_tiklanir() {
+        medicalPage.clickDeleteIconInAmeliyatRaporu();
+    }
+    @When("Ameliyat raporu duzenle ikonuna tiklanir")
+    public void ameliyat_raporu_duzenle_ikonuna_tiklanir() {
+        medicalPage.clickEditIconInAmeliyatRaporu();
+    }
+    @When("Vital Bulgular duzenle ikonuna tiklanir")
+    public void click_edit_icon_in_vital_bulgular() {
+        medicalPage.clickEditIconInVitalBulgular();
+    }
+    @When("Vital Bulgular sil ikonuna tiklanir")
+    public void click_delete_icon_in_vital_bulgular() {
+        medicalPage.clickDeleteIconInVitalBulgular();
     }
 
     @And("Silme islemi onaylanir")
@@ -110,6 +211,11 @@ public class MedicalSteps {
     public void muayene_formu_basariyla_silinir() {
         Assert.assertTrue(medicalPage.isMuayeneFormDeleted());
     }
+    @Then("vital bulgu formu basariyla silinir")
+    public void vital_bulgular_basariyla_silinir() {
+        Assert.assertTrue(medicalPage.isVitalBulgularDeleted());
+    }
+
     @When("Vucut olcumleri alanindaki oka tiklanir")
     public void vucut_olcumleri_okuna_tiklanir() {
         medicalPage.clickVucutOlcumleriArrow();
@@ -606,7 +712,7 @@ public class MedicalSteps {
     public void aksiyon_onaylanir() {
         medicalPage.confirmAction();
         try {
-            Thread.sleep(2000);
+            Thread.sleep(3000);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
@@ -622,6 +728,11 @@ public class MedicalSteps {
     @When("Muayene Zorunlu Alanlar menusune tiklanir")
     public void open_examination_required_fields_page() {
         medicalPage.openExaminationRequiredFieldsPage();
+    }
+
+    @And("Muayene formu turu olarak {string} secilir")
+    public void form_turu_secilir(String formType) {
+        medicalPage.selectDropdownByLabel("Form Türü", formType);
     }
 
 

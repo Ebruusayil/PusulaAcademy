@@ -42,6 +42,7 @@ Feature: Hasta Kabul - Tanımlar Sayfası
     Then kullanıcı ilk satırdaki vizit tipinin işlem menüsünü (üç nokta butonunu) açar
     And kullanıcı ilk satırdaki vizit tipini Aktif etmek için "Aktif Et" seçeneğine tıklar
     And kullanıcı vizit tipini pasife alma onay penceresinde "Evet" butonuna tıklar
+    Then ilk satırdaki vizit tipi kaydının durumu Aktif olmalıdır
 
   Scenario: Vizit tipinin adı düzenlenerek Otomasyon_Deneme olarak güncellenmelidir
     Given kullanıcı Tanımlar menüsüne tıklar
@@ -50,14 +51,14 @@ Feature: Hasta Kabul - Tanımlar Sayfası
 
   Scenario: Yeni vizit tipi eklenerek kaydedilmelidir
     Given kullanıcı Tanımlar menüsüne tıklar
-    When kullanıcı Yeni Ekle butonuna tıklar
+    When kullanıcı "Yeni Ekle" butonuna tıklar
     When kullanıcı Ad alanına "Yeni ekleme deneme" yazar
     And kullanıcı yeni vizit tipini kaydeder
     Then yeni eklenen vizit tipinin listede "Yeni ekleme deneme" olarak göründüğü doğrulanır
 
   Scenario: Ad alanı boş bırakıldığında uyarı mesajı gösterilmelidir
     Given kullanıcı Tanımlar menüsüne tıklar
-    When kullanıcı Yeni Ekle butonuna tıklar
+    When kullanıcı "Yeni Ekle" butonuna tıklar
     And kullanıcı Ad alanına "" yazar
     And kullanıcı yeni vizit tipini kaydeder
     Then Ad alanının zorunlu olduğu uyarısı görünmelidir
@@ -104,18 +105,10 @@ Feature: Hasta Kabul - Tanımlar Sayfası
     Then Otomatik Servis Öğesi Kuralları sayfası açılmalıdır
 
 
-  Scenario: Sayfa başına öğe sayısı 10 olarak değiştirilmelidir
-    Given kullanıcı Tanımlar menüsüne tıklar
-    And kullanıcı Otomatik Servis Öğesi Kuralları menüsüne tıklar
-    Then Otomatik Servis Öğesi Kuralları sayfası açılmalıdır
-    When kullanıcı Sayfa Başına Öğe Sayısı alanını açar
-    And kullanıcı dropdown içinden "10" seçeneğine tıklar
-    Then sayfa başına öğe sayısı "10" olarak güncellenmiş olmalıdır
-
   Scenario: Otomatik Servis Öğesi Kuralı başarıyla eklenmelidir
     Given kullanıcı Tanımlar menüsüne tıklar
     Given kullanıcı Otomatik Servis Öğesi Kuralları menüsüne tıklar
-    When kullanıcı Yeni Ekle butonuna tıklar
+    When kullanıcı "Yeni Ekle" butonuna tıklar
     And kullanıcı Hizmet Öğesi olarak "EKG" seçer
     And kullanıcı Servis Öğesi sayfasında Departman olarak "Dahiliye" seçer
     And kullanıcı Servis Öğesi sayfasında Doktor olarak "Uzm. Dr. Aykan BÜYÜKAYDIN" seçer

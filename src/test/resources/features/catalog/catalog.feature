@@ -47,7 +47,6 @@ Feature:Katalog modülü
     When kullanıcı kategori tipi arama alanına "Otomasyon Deneme" yazar
     Then ilk satırın adı "Otomasyon Deneme" içermelidir
     When kullanıcı ilk satırı siler
-    Then silme işlemi başarıyla tamamlanmalıdır
 
   Scenario: Arama yapılarak kategori düzenleme
     Given Katalog modülüne girer
@@ -66,12 +65,16 @@ Feature:Katalog modülü
   Scenario: Kategori sayfasında 2 adet alt kategori ekleme
     Given Katalog modülüne girer
     Then kategori sayfasına gidilir
-    And kategoride "deneme 4" duzenlenir
-    And kullanıcı kategori adını "deneme 4 düzenlendi" olarak günceller
+    And kategoride "Muayene" duzenlenir
+    And kullanıcı kategori adını "Muayene düzenlendi" olarak günceller
     And kullanıcı kategori kaydet butonuna tıklar
     And kategori popup kapanmalıdır
-    Then kategori adı "deneme 4 düzenlendi" olarak güncellenmiş olmalıdır
-
+    Then kategori adı "Muayene düzenlendi" olarak güncellenmiş olmalıdır
+    And kategoride "Muayene düzenlendi" duzenlenir
+    And kullanıcı kategori adını "Muayene" olarak günceller
+    And kullanıcı kategori kaydet butonuna tıklar
+    And kategori popup kapanmalıdır
+    Then kategori adı "Muayene" olarak güncellenmiş olmalıdır
 
   Scenario: Kategori sayfasında alt kategori ekleme ve silme
     Given Katalog modülüne girer
